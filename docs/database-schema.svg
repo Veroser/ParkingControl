@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="760" viewBox="0 0 1160 760">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#334155"/>
+    </marker>
+    <style>
+      .title { font-family: Segoe UI, Arial, sans-serif; font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: Segoe UI, Arial, sans-serif; font-size: 13px; fill: #475569; }
+      .table { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.5; }
+      .header { fill: #1e3a5f; }
+      .table-name { font-family: Segoe UI, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #ffffff; }
+      .field { font-family: Consolas, monospace; font-size: 12px; fill: #1e293b; }
+      .pk { font-family: Consolas, monospace; font-size: 12px; font-weight: 700; fill: #92400e; }
+      .fk { font-family: Consolas, monospace; font-size: 12px; font-weight: 700; fill: #1d4ed8; }
+      .relation { stroke: #334155; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+      .cardinality { font-family: Segoe UI, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #334155; }
+      .caption { font-family: Segoe UI, Arial, sans-serif; font-size: 12px; fill: #64748b; }
+    </style>
+  </defs>
+
+  <rect width="1160" height="760" fill="#f8fafc"/>
+  <text x="40" y="42" class="title">ParkingControl — модель данных</text>
+  <text x="40" y="66" class="subtitle">7 связанных таблиц: клиенты, автомобили, зоны, места, тарифы, сессии и платежи</text>
+
+  <g>
+    <rect x="40" y="110" width="270" height="142" rx="8" class="table"/>
+    <rect x="40" y="110" width="270" height="34" rx="8" class="header"/>
+    <text x="54" y="132" class="table-name">Clients</text>
+    <text x="54" y="166" class="pk">PK  ClientId</text>
+    <text x="54" y="188" class="field">FullName</text>
+    <text x="54" y="210" class="field">Phone  UQ</text>
+    <text x="54" y="232" class="field">Email</text>
+  </g>
+
+  <g>
+    <rect x="40" y="330" width="270" height="142" rx="8" class="table"/>
+    <rect x="40" y="330" width="270" height="34" rx="8" class="header"/>
+    <text x="54" y="352" class="table-name">Vehicles</text>
+    <text x="54" y="386" class="pk">PK  VehicleId</text>
+    <text x="54" y="408" class="fk">FK  ClientId</text>
+    <text x="54" y="430" class="field">PlateNumber  UQ</text>
+    <text x="54" y="452" class="field">Model</text>
+  </g>
+
+  <g>
+    <rect x="430" y="260" width="300" height="230" rx="8" class="table"/>
+    <rect x="430" y="260" width="300" height="34" rx="8" class="header"/>
+    <text x="444" y="282" class="table-name">ParkingSessions</text>
+    <text x="444" y="316" class="pk">PK  SessionId</text>
+    <text x="444" y="338" class="fk">FK  VehicleId</text>
+    <text x="444" y="360" class="fk">FK  SpaceId</text>
+    <text x="444" y="382" class="fk">FK  TariffId</text>
+    <text x="444" y="404" class="field">EntryTime</text>
+    <text x="444" y="426" class="field">ExitTime</text>
+    <text x="444" y="448" class="field">TotalCost</text>
+    <text x="444" y="470" class="caption">CK: ExitTime &gt; EntryTime</text>
+  </g>
+
+  <g>
+    <rect x="850" y="110" width="270" height="142" rx="8" class="table"/>
+    <rect x="850" y="110" width="270" height="34" rx="8" class="header"/>
+    <text x="864" y="132" class="table-name">ParkingZones</text>
+    <text x="864" y="166" class="pk">PK  ZoneId</text>
+    <text x="864" y="188" class="field">Name  UQ</text>
+    <text x="864" y="210" class="field">Capacity</text>
+    <text x="864" y="232" class="field">Description</text>
+  </g>
+
+  <g>
+    <rect x="850" y="330" width="270" height="142" rx="8" class="table"/>
+    <rect x="850" y="330" width="270" height="34" rx="8" class="header"/>
+    <text x="864" y="352" class="table-name">ParkingSpaces</text>
+    <text x="864" y="386" class="pk">PK  SpaceId</text>
+    <text x="864" y="408" class="fk">FK  ZoneId</text>
+    <text x="864" y="430" class="field">SpaceNumber</text>
+    <text x="864" y="452" class="field">IsActive</text>
+  </g>
+
+  <g>
+    <rect x="850" y="560" width="270" height="120" rx="8" class="table"/>
+    <rect x="850" y="560" width="270" height="34" rx="8" class="header"/>
+    <text x="864" y="582" class="table-name">Tariffs</text>
+    <text x="864" y="616" class="pk">PK  TariffId</text>
+    <text x="864" y="638" class="field">Name  UQ</text>
+    <text x="864" y="660" class="field">PricePerHour</text>
+  </g>
+
+  <g>
+    <rect x="430" y="540" width="300" height="120" rx="8" class="table"/>
+    <rect x="430" y="540" width="300" height="34" rx="8" class="header"/>
+    <text x="444" y="562" class="table-name">Payments</text>
+    <text x="444" y="596" class="pk">PK  PaymentId</text>
+    <text x="444" y="618" class="fk">FK  SessionId  UQ</text>
+    <text x="444" y="640" class="field">Amount</text>
+    <text x="444" y="662" class="field">PaidAt</text>
+  </g>
+
+  <path d="M175 252 L175 330" class="relation"/>
+  <text x="185" y="286" class="cardinality">1</text>
+  <text x="185" y="322" class="cardinality">N</text>
+
+  <path d="M310 401 L430 375" class="relation"/>
+  <text x="344" y="380" class="cardinality">1</text>
+  <text x="406" y="366" class="cardinality">N</text>
+
+  <path d="M985 252 L985 330" class="relation"/>
+  <text x="995" y="286" class="cardinality">1</text>
+  <text x="995" y="322" class="cardinality">N</text>
+
+  <path d="M850 401 L730 375" class="relation"/>
+  <text x="792" y="380" class="cardinality">1</text>
+  <text x="738" y="366" class="cardinality">N</text>
+
+  <path d="M850 600 L730 470" class="relation"/>
+  <text x="806" y="520" class="cardinality">1</text>
+  <text x="738" y="462" class="cardinality">N</text>
+
+  <path d="M580 490 L580 540" class="relation"/>
+  <text x="590" y="510" class="cardinality">1</text>
+  <text x="590" y="536" class="cardinality">1</text>
+
+  <text x="40" y="720" class="caption">PK — первичный ключ, FK — внешний ключ, UQ — уникальное ограничение, CK — проверка.</text>
+</svg>

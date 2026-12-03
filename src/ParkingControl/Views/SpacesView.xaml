@@ -1,0 +1,26 @@
+<UserControl x:Class="ParkingControl.Views.SpacesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,10">
+            <TextBlock Text="Свободные парковочные места" FontSize="16" VerticalAlignment="Center" Margin="0,0,12,0"/>
+            <Button Content="Обновить" Padding="10,4" Click="Refresh_Click"/>
+        </StackPanel>
+
+        <TextBlock Grid.Row="1" x:Name="EmptyMessage" Text="Свободных мест нет"
+                   Foreground="Gray" Visibility="Collapsed" Margin="0,0,0,6"/>
+
+        <DataGrid Grid.Row="2" x:Name="Grid" AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Зона" Binding="{Binding ZoneName}" Width="*"/>
+                <DataGridTextColumn Header="Номер места" Binding="{Binding SpaceNumber}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

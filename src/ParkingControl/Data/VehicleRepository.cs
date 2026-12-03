@@ -68,4 +68,27 @@ public class VehicleRepository
         cmd.Parameters.AddWithValue("@Id", id);
         cmd.ExecuteNonQuery();
     }
+
+    public bool ExistsPlate(string plateNumber, int? excludedVehicleId)
+    {
+        using var conn = DbConnectionFactory.Create();
+        conn.Open();
+        var cmd = new SqlCommand(@"
+            SELECT COUNT(*)
+            FROM Vehicles
+            WHERE PlateNumber = @PlateNumber
+              AND (@ExcludedId IS NULL OR VehicleId <> @ExcludedId);", conn);
+        cmd.Parameters.AddWithValue("@PlateNumber", plateNumber);
+        cmd.Parameters.AddWithValue("@ExcludedId", (object?)excludedVehicleId ?? DBNull.Value);
+        return (int)cmd.ExecuteScalar()! > 0;
+    }
+
+    public bool HasSessions(int vehicleId)
+    {
+        using var conn = DbConnectionFactory.Create();
+        conn.Open();
+        var cmd = new SqlCommand("SELECT COUNT(*) FROM ParkingSessions WHERE VehicleId = @VehicleId;", conn);
+        cmd.Parameters.AddWithValue("@VehicleId", vehicleId);
+        return (int)cmd.ExecuteScalar()! > 0;
+    }
 }

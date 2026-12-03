@@ -60,6 +60,9 @@ public partial class SessionsView : UserControl
                 throw new ArgumentException("Выберите тариф.");
             _service.OpenSession(vehicleId, spaceId, tariffId);
             LoadLookups();
+            VehicleCombo.SelectedIndex = -1;
+            SpaceCombo.SelectedIndex = -1;
+            TariffCombo.SelectedIndex = -1;
             Load();
             MessageBox.Show("Сессия открыта.", "Успех");
         }

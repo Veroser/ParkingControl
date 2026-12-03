@@ -31,7 +31,7 @@
                       DisplayMemberPath="PlateNumber" SelectedValuePath="VehicleId"/>
             <TextBlock Grid.Column="2" Text="Место:" VerticalAlignment="Center"/>
             <ComboBox Grid.Column="3" x:Name="SpaceCombo" Margin="4"
-                      DisplayMemberPath="SpaceNumber" SelectedValuePath="SpaceId"/>
+                      DisplayMemberPath="DisplayName" SelectedValuePath="SpaceId"/>
             <TextBlock Grid.Column="4" Text="Тариф:" VerticalAlignment="Center"/>
             <ComboBox Grid.Column="5" x:Name="TariffCombo" Margin="4"
                       DisplayMemberPath="Name" SelectedValuePath="TariffId"/>

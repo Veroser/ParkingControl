@@ -13,6 +13,7 @@ public partial class MainWindow : Window
 
     private void Clients_Click(object sender, RoutedEventArgs e) => Host.Content = new ClientsView();
     private void Vehicles_Click(object sender, RoutedEventArgs e) => Host.Content = new VehiclesView();
+    private void Spaces_Click(object sender, RoutedEventArgs e) => Host.Content = new SpacesView();
     private void Sessions_Click(object sender, RoutedEventArgs e) => Host.Content = new SessionsView();
     private void Report_Click(object sender, RoutedEventArgs e) => Host.Content = new ReportView();
 }

@@ -1,6 +1,10 @@
 USE ParkingControlDb;
 GO
 
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
+
 INSERT INTO dbo.ParkingZones (Name, Capacity, Description) VALUES
 (N'Зона A', 20, N'Крытая парковка'),
 (N'Зона B', 15, N'Открытая парковка'),
@@ -31,3 +35,6 @@ INSERT INTO dbo.ParkingSessions (VehicleId, SpaceId, TariffId, EntryTime, ExitTi
 (1, 1, 1, DATEADD(HOUR, -5, SYSDATETIME()), DATEADD(HOUR, -2, SYSDATETIME()), 450.00),
 (2, 5, 1, DATEADD(HOUR, -3, SYSDATETIME()), NULL, NULL),
 (3, 2, 1, DATEADD(HOUR, -2, SYSDATETIME()), NULL, NULL);
+
+INSERT INTO dbo.Payments (SessionId, Amount, PaidAt) VALUES
+(1, 450.00, DATEADD(HOUR, -2, SYSDATETIME()));

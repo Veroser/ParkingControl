@@ -1,9 +1,14 @@
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
+
 IF DB_ID('ParkingControlDb') IS NULL
     CREATE DATABASE ParkingControlDb;
 GO
 USE ParkingControlDb;
 GO
 
+IF OBJECT_ID('dbo.Payments','U') IS NOT NULL DROP TABLE dbo.Payments;
 IF OBJECT_ID('dbo.ParkingSessions','U') IS NOT NULL DROP TABLE dbo.ParkingSessions;
 IF OBJECT_ID('dbo.Vehicles','U') IS NOT NULL DROP TABLE dbo.Vehicles;
 IF OBJECT_ID('dbo.Clients','U') IS NOT NULL DROP TABLE dbo.Clients;
@@ -70,3 +75,14 @@ CREATE UNIQUE INDEX UX_Sessions_ActiveSpace
 CREATE UNIQUE INDEX UX_Sessions_ActiveVehicle
     ON dbo.ParkingSessions(VehicleId)
     WHERE ExitTime IS NULL;
+
+CREATE TABLE dbo.Payments (
+    PaymentId   INT IDENTITY(1,1) PRIMARY KEY,
+    SessionId   INT           NOT NULL,
+    Amount      DECIMAL(10,2) NOT NULL CHECK (Amount >= 0),
+    PaidAt      DATETIME2     NOT NULL,
+    CONSTRAINT UQ_Payments_Session UNIQUE (SessionId),
+    CONSTRAINT FK_Payments_Sessions FOREIGN KEY (SessionId) REFERENCES dbo.ParkingSessions(SessionId)
+);
+
+CREATE INDEX IX_Payments_PaidAt ON dbo.Payments(PaidAt);

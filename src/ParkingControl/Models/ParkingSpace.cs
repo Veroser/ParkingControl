@@ -8,4 +8,5 @@ public class ParkingSpace
     public bool IsActive { get; set; }
     public string ZoneName { get; set; } = string.Empty;
     public bool IsOccupied { get; set; }
+    public string DisplayName => $"{ZoneName} — {SpaceNumber}";
 }

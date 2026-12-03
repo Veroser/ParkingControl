@@ -32,7 +32,9 @@ public partial class VehiclesView : UserControl
     {
         try
         {
-            Grid.ItemsSource = _service.SearchVehicles(SearchBox.Text);
+            var list = _service.SearchVehicles(SearchBox.Text);
+            Grid.ItemsSource = list;
+            EmptyMessage.Visibility = list.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         }
         catch (Exception ex)
         {
@@ -44,11 +46,11 @@ public partial class VehiclesView : UserControl
 
     private void Grid_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (Grid.SelectedItem is Vehicle v)
+        if (Grid.SelectedItem is Vehicle vehicle)
         {
-            ClientCombo.SelectedValue = v.ClientId;
-            PlateBox.Text = v.PlateNumber;
-            ModelBox.Text = v.Model;
+            ClientCombo.SelectedValue = vehicle.ClientId;
+            PlateBox.Text = vehicle.PlateNumber;
+            ModelBox.Text = vehicle.Model;
         }
     }
 
@@ -57,7 +59,7 @@ public partial class VehiclesView : UserControl
         try
         {
             if (ClientCombo.SelectedValue is not int clientId)
-                throw new ArgumentException("Выберите клиента.");
+                throw new InvalidOperationException("Выберите клиента.");
             var vehicle = new Vehicle
             {
                 ClientId = clientId,
@@ -66,6 +68,7 @@ public partial class VehiclesView : UserControl
             };
             _service.SaveVehicle(vehicle);
             Load();
+            ClearFields();
             MessageBox.Show("Автомобиль добавлен.", "Успех");
         }
         catch (Exception ex)
@@ -78,14 +81,14 @@ public partial class VehiclesView : UserControl
     {
         try
         {
-            if (Grid.SelectedItem is not Vehicle v)
+            if (Grid.SelectedItem is not Vehicle vehicle)
                 throw new InvalidOperationException("Выберите автомобиль.");
             if (ClientCombo.SelectedValue is not int clientId)
-                throw new ArgumentException("Выберите клиента.");
-            v.ClientId = clientId;
-            v.PlateNumber = PlateBox.Text;
-            v.Model = ModelBox.Text;
-            _service.SaveVehicle(v);
+                throw new InvalidOperationException("Выберите клиента.");
+            vehicle.ClientId = clientId;
+            vehicle.PlateNumber = PlateBox.Text;
+            vehicle.Model = ModelBox.Text;
+            _service.SaveVehicle(vehicle);
             Load();
             MessageBox.Show("Автомобиль обновлён.", "Успех");
         }
@@ -99,19 +102,31 @@ public partial class VehiclesView : UserControl
     {
         try
         {
-            if (Grid.SelectedItem is not Vehicle v)
+            if (Grid.SelectedItem is not Vehicle vehicle)
                 throw new InvalidOperationException("Выберите автомобиль.");
             var confirm = MessageBox.Show(
-                $"Удалить автомобиль {v.PlateNumber}?", "Подтверждение",
-                MessageBoxButton.YesNo, MessageBoxImage.Question);
-            if (confirm != MessageBoxResult.Yes) return;
-            _service.DeleteVehicle(v.VehicleId);
+                $"Удалить автомобиль {vehicle.PlateNumber}?",
+                "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (confirm != MessageBoxResult.Yes)
+                return;
+            _service.DeleteVehicle(vehicle.VehicleId);
             Load();
+            ClearFields();
             MessageBox.Show("Автомобиль удалён.", "Успех");
         }
         catch (Exception ex)
         {
             MessageBox.Show(ex.Message, "Ошибка");
         }
+    }
+
+    private void Clear_Click(object sender, RoutedEventArgs e) => ClearFields();
+
+    private void ClearFields()
+    {
+        Grid.SelectedItem = null;
+        ClientCombo.SelectedIndex = -1;
+        PlateBox.Clear();
+        ModelBox.Clear();
     }
 }
