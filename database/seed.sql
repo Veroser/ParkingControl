@@ -6,9 +6,9 @@ SET QUOTED_IDENTIFIER ON;
 GO
 
 INSERT INTO dbo.ParkingZones (Name, Capacity, Description) VALUES
-(N'Зона A', 20, N'Крытая парковка'),
-(N'Зона B', 15, N'Открытая парковка'),
-(N'Зона C', 10, N'VIP-зона');
+(N'Зона A', 4, N'Крытая парковка'),
+(N'Зона B', 3, N'Открытая парковка'),
+(N'Зона C', 2, N'VIP-зона');
 
 INSERT INTO dbo.ParkingSpaces (ZoneId, SpaceNumber) VALUES
 (1, N'A-01'), (1, N'A-02'), (1, N'A-03'), (1, N'A-04'),

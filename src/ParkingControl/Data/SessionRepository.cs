@@ -112,9 +112,10 @@ public class SessionRepository
             DateTime entryTime;
             DateTime? exitTime;
             decimal pricePerHour;
+            DateTime currentTime;
 
             using (var readCommand = new SqlCommand(@"
-                SELECT ps.EntryTime, ps.ExitTime, t.PricePerHour
+                SELECT ps.EntryTime, ps.ExitTime, t.PricePerHour, SYSDATETIME()
                 FROM ParkingSessions ps WITH (UPDLOCK, HOLDLOCK)
                 JOIN Tariffs t ON t.TariffId = ps.TariffId
                 WHERE ps.SessionId = @SessionId;", conn, transaction))
@@ -126,12 +127,13 @@ public class SessionRepository
                 entryTime = r.GetDateTime(0);
                 exitTime = r.IsDBNull(1) ? null : r.GetDateTime(1);
                 pricePerHour = r.GetDecimal(2);
+                currentTime = r.GetDateTime(3);
             }
 
             if (exitTime is not null)
                 throw new InvalidOperationException("Сессия уже закрыта.");
 
-            var exit = DateTime.Now;
+            var exit = currentTime;
             if (exit <= entryTime)
                 throw new InvalidOperationException("Время выезда должно быть позже времени въезда.");
 
